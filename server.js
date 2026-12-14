@@ -143,6 +143,8 @@ client.on('message', async (channel, tags, message, self) => {
       fetch(url)
         .then(response => response.json())
         .then(data => {
+          if ((data[0] === undefined)) {return}
+          else if ((data[0] instanceof String || typeof data[0] === 'string')) {client.say(channel, `/me couldn't find a definition for ${argA}`); return}
           const pos = data[0].fl;
           const def = data[0].shortdef[0];
           if ((pos === undefined) && (def === undefined)) {client.say(channel, `/me couldn't find a definition for ${argA}`); return}
